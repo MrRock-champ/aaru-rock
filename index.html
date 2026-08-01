@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Aaru! 🍫🎉</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Righteous&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="particles"></div>
+
+    <audio id="bgMusic" src="birthday-bg.mp3" loop></audio>
+    <audio id="voiceNote" src="your-voice.mp3"></audio>
+    <audio id="cheerAudio" src="kids-cheer.mp3"></audio>
+
+    <div id="screen-password" class="screen active">
+        <div class="animate-float">
+            <h1 class="glow-text">Security Check 🔒</h1>
+            <p style="font-size: 1.5rem;">दुनिया की सबसे बड़ी Chocolate Lover कौन है? (Hint: Nickname)</p>
+            <input type="text" id="passInput" placeholder="नाम लिखो..." autocomplete="off">
+            <br>
+            <button onclick="checkPassword()" class="magic-btn">Unlock 🗝️</button>
+            <p id="passError" class="hidden" style="color: #ff4d4d; margin-top: 10px; font-weight: bold;">अरे गलत नाम! अपनी बेस्टी का नाम भूल गए? 🍫</p>
+        </div>
+    </div>
+
+    <div id="screen-mood" class="screen hidden">
+        <h2 class="glow-text" style="font-size: 3rem; margin-bottom: 30px;">आज Birthday Girl का मूड कैसा है?</h2>
+        <div class="options-col animate-pop">
+            <button onclick="setMood('excited')" class="quiz-btn">I am super excited! 🥳</button>
+            <button onclick="setMood('chocolate')" class="quiz-btn">मुझे मेरी Chocolates दो! 🍫</button>
+            <button onclick="setMood('party')" class="quiz-btn">Ready to cut the cake 🎂</button>
+        </div>
+    </div>
+
+    <div id="screen-timer" class="screen hidden">
+        <h1 class="glow-text" style="font-size: 3.5rem;">Happy 19th Birthday!</h1>
+        <p id="typewriter-text" style="font-size: 1.8rem; min-height: 80px; color: #ffeb99;"></p>
+        <div class="clock-container animate-float">
+            <h3 style="font-size: 1.5rem;">इस दुनिया की चॉकलेट्स खाते हुए तुम्हें हो गए हैं:</h3>
+            <div id="live-clock" style="font-size: 2.2rem; color: #facc15; font-weight: bold; margin: 20px 0; text-shadow: 0 0 10px #ca8a04;"></div>
+        </div>
+        <button onclick="nextScreen('screen-timer', 'screen-memories')" class="magic-btn" style="margin-top: 20px;">आगे बढ़ें ✨</button>
+    </div>
+
+    <div id="screen-memories" class="screen hidden">
+        <h2 class="glow-text" style="font-size: 3.5rem;">Birthday Queen 📸</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 20px;">(फ़ोटो को पलटने के लिए क्लिक करो)</p>
+        <div class="polaroid-container animate-pop">
+            <div class="polaroid" onclick="this.classList.toggle('flipped')">
+                <div class="front">
+                    <img src="aaru-photo.jpg" class="polaroid-img" alt="Aaru">
+                </div>
+                <div class="back">
+                    <p style="font-size: 1.5rem; color: #5c2c06;">भले ही हम अभी तक मिले नहीं हैं, पर तुम मेरी सबसे प्यारी और चुलबुली दोस्त हो! Happy B'day! 💛🍫</p>
+                </div>
+            </div>
+        </div>
+        <button onclick="nextScreen('screen-memories', 'screen-tease')" class="magic-btn" style="margin-top: 40px;">Next ➡️</button>
+    </div>
+
+    <div id="screen-tease" class="screen hidden">
+        <h2 class="glow-text" style="font-size: 3rem; margin-bottom: 20px;">एक सच-सच बात बताओ...</h2>
+        <p style="font-size: 2rem; margin-bottom: 40px;">क्या Aaru कभी अपनी Chocolates मेरे साथ शेयर करेगी? 🥺</p>
+        <div class="tease-buttons">
+            <button onclick="nextScreen('screen-tease', 'screen-shayari')" class="quiz-btn" style="background: #333; border-color: #555;">नहीं, कभी नहीं! 😜</button>
+            <button id="noBtn" class="magic-btn" style="position: absolute;">हाँ, पक्का दूँगी 😇</button>
+        </div>
+    </div>
+
+    <div id="screen-shayari" class="screen hidden">
+        <h2 class="glow-text" style="font-size: 3rem;">मेरी बेस्टी के लिए ✍️</h2>
+        <div id="carousel-wrapper" class="animate-pop">
+            <div class="card active-card">
+                <i class="fas fa-quote-left" style="color: #facc15; font-size: 2rem; margin-bottom: 10px;"></i>
+                <p class="shayari">दोस्ती वो नहीं जो रोज़ बात करने से होती है,<br>दोस्ती तो वो है जो बिना मिले भी सबसे खास होती है।</p>
+                <i class="fas fa-star" style="color: #facc15; animation: pump 1s infinite;"></i>
+            </div>
+            <div class="card">
+                <i class="fas fa-quote-left" style="color: #facc15; font-size: 2rem; margin-bottom: 10px;"></i>
+                <p class="shayari">दुनिया में बहुत सी मीठी चीज़ें हैं,<br>पर मेरी दोस्त Aaru और उसकी चॉकलेट्स का कोई मुकाबला नहीं! 🍫</p>
+                <i class="fas fa-candy-cane" style="color: #facc15; animation: pump 1s infinite;"></i>
+            </div>
+            <div class="card">
+                <i class="fas fa-quote-left" style="color: #facc15; font-size: 2rem; margin-bottom: 10px;"></i>
+                <p class="shayari">दुआ है कि तुम्हारे जीवन में खुशियां ही खुशियां हों,<br>और तुम्हारी जेब में हमेशा ढेर सारी Chocolates हों! 🥳</p>
+                <i class="fas fa-cake-candles" style="color: #facc15; animation: pump 1s infinite;"></i>
+            </div>
+        </div>
+        <div style="margin-top: 30px; display: flex; gap: 20px;">
+            <button onclick="prevShayari()" class="quiz-btn"><i class="fas fa-chevron-left"></i></button>
+            <button onclick="nextShayari()" class="magic-btn">आगे बढ़ें <i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <div id="screen-quiz" class="screen hidden">
+        <h2 class="glow-text" style="font-size: 3.5rem; margin-bottom: 20px;">आखिरी सवाल 💖</h2>
+        <p style="font-size: 2rem; margin-bottom: 40px;">Aaru की जान सबसे ज़्यादा किसमें बसती है?</p>
+        <div class="options-col animate-float">
+            <button onclick="nextScreen('screen-quiz', 'screen-mirror')" class="quiz-btn">अपने इस बेस्ट फ्रेंड में 🙋‍♂️</button>
+            <button onclick="nextScreen('screen-quiz', 'screen-mirror')" class="quiz-btn">पढ़ाई और करियर में 📚</button>
+            <button onclick="nextScreen('screen-quiz', 'screen-mirror')" class="magic-btn" style="transform: scale(1.1);">सिर्फ और सिर्फ CHOCOLATES में 🍫🍫</button>
+        </div>
+    </div>
+
+    <div id="screen-mirror" class="screen hidden">
+        <h2 class="glow-text" style="font-size: 2.5rem; margin-bottom: 10px;">The Birthday Queen 👇</h2>
+        <div class="mirror-frame animate-pop">
+            <video id="camera-feed" autoplay playsinline></video>
+        </div>
+        <p style="margin-top: 30px; font-size: 1.5rem;">Chocolate DNA चेक करने के लिए फिंगरप्रिंट को <strong style="color: #facc15;">3 सेकंड तक दबा कर रखें</strong> 👇</p>
+        <div id="fingerprint" class="big-heart" style="margin-top: 15px;">
+            <i class="fas fa-fingerprint"></i>
+        </div>
+        <p id="scan-result" class="hidden glow-text" style="font-size: 2.5rem; margin-top: 15px;">1000% Chocolate Lover! 🍫</p>
+    </div>
+
+    <div id="screen-finale" class="screen hidden" style="overflow-y: auto; padding-bottom: 50px;">
+        <h1 class="glow-text animate-pop" style="font-size: 4rem; margin-top: 20px;">Happy 19th B'Day Aaru! 🎉</h1>
+        <h2 style="font-size: 2rem; margin-bottom: 20px; text-shadow: 0 0 10px #fff;">To my amazing virtual bestie 💛</h2>
+        
+        <div class="coupon">
+            <h3 style="color: #3e1f04; font-size: 2.2rem; text-shadow: 0 0 5px rgba(255,255,255,0.5); margin-bottom: 15px;">🎟️ ULTIMATE CHOCOLATE COUPON 🎟️</h3>
+            <p style="font-size: 1.5rem; font-weight: bold; color: #5c2c06;">Valid for: One Giant Box of Chocolates when we finally meet! 🍫</p>
+            <div style="margin-top: 15px; font-size: 1.1rem; color: #8b4513;">*Non-refundable, exclusive for the Birthday Girl*</div>
+        </div>
+        
+        <div id="crazy-popup" class="hidden" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(92, 44, 6, 0.95); padding: 40px 20px; border-radius: 30px; z-index: 100; box-shadow: 0 0 80px #facc15, 0 0 40px #8b4513; border: 5px solid gold; width: 90%; max-width: 400px; text-align: center;">
+            <h1 style="font-size: 3.5rem; color: #facc15; text-shadow: 0 0 20px #fff;">PARTY TIME! 🥳</h1>
+            <p style="font-size: 1.8rem; color: white; font-weight: bold; margin-top: 10px;">पार्टी चाहिए मुझे!</p>
+        </div>
+
+        <p style="font-size: 1.5rem; margin-top: 30px; animation: pump 1s infinite;">मेरी एक बात सुनोगी? 👇</p>
+        <button id="playVoiceBtn" onclick="playVoice()" class="magic-btn" style="margin-top: 10px; padding: 15px 30px; font-size: 1.8rem; border-radius: 50px; border: 2px solid gold;">
+            <i class="fas fa-play"></i> आवाज़ सुनो
+        </button>
+
+        <div id="feedback-section" class="hidden" style="margin-top: 30px; width: 100%;">
+            <h3 style="font-size: 1.8rem; color: #ffeb99; margin-bottom: 15px;">बताओ कैसा लगा सरप्राइज? 🥰</h3>
+            <textarea id="whatsappMsg" placeholder="यहाँ लिखो अपनी फीलिंग्स... (Click to type)" rows="3" style="width: 90%; max-width: 400px; padding: 15px; border-radius: 15px; border: 2px solid #25D366; background: rgba(255,255,255,0.1); color: white; font-size: 1.2rem; font-family: 'Baloo 2', cursive; outline: none; resize: none;"></textarea>
+            <br>
+            <button onclick="sendToWhatsApp()" class="magic-btn" style="background: linear-gradient(45deg, #25D366, #128C7E); box-shadow: 0 10px 20px rgba(37, 211, 102, 0.4); margin-top: 15px; border: none;">
+                <i class="fab fa-whatsapp"></i> मुझे WhatsApp करो
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

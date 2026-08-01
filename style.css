@@ -1,0 +1,88 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    /* Rich chocolate gradient */
+    background: radial-gradient(circle at center, #3e1f04, #0a0400);
+    color: #fff; font-family: 'Baloo 2', cursive;
+    height: 100vh; overflow: hidden;
+    display: flex; justify-content: center; align-items: center; text-align: center;
+}
+
+/* Background Particles */
+#particles { position: absolute; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.particle { position: absolute; background-color: rgba(250, 204, 21, 0.6); border-radius: 50%; animation: floatUp infinite linear; box-shadow: 0 0 10px rgba(250, 204, 21, 0.8); }
+@keyframes floatUp { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(-10vh) scale(1.5); opacity: 0; } }
+
+/* Screen Management */
+.screen { position: absolute; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; z-index: 10; opacity: 1; transition: opacity 1s ease-in-out; }
+.hidden { opacity: 0; pointer-events: none; z-index: -1; }
+
+/* Text Animations */
+.glow-text { font-family: 'Righteous', cursive; color: #facc15; text-shadow: 0 0 20px #ca8a04, 0 0 40px #8b4513; margin-bottom: 20px; }
+
+/* Buttons & Inputs */
+input { padding: 15px 25px; font-size: 1.8rem; border-radius: 30px; border: 2px solid #facc15; background: rgba(255,255,255,0.1); color: white; text-align: center; margin-bottom: 20px; font-family: 'Baloo 2'; width: 90%; max-width: 350px; outline: none; transition: 0.3s; }
+input:focus { background: rgba(255,255,255,0.2); box-shadow: 0 0 15px #facc15; }
+input::placeholder { color: rgba(255,255,255,0.6); }
+
+/* Chocolate to Gold Gradient Buttons */
+.magic-btn { background: linear-gradient(45deg, #d2691e, #8b4513); color: white; border: none; padding: 15px 40px; font-size: 1.8rem; font-family: 'Baloo 2', cursive; border-radius: 50px; cursor: pointer; box-shadow: 0 10px 20px rgba(139, 69, 19, 0.5); transition: all 0.3s ease; margin: 10px; font-weight: bold; border: 2px solid #facc15; }
+.magic-btn:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 25px rgba(250, 204, 21, 0.6); }
+
+.quiz-btn { background: rgba(255, 255, 255, 0.1); border: 2px solid #facc15; color: white; padding: 15px 30px; font-size: 1.5rem; border-radius: 20px; cursor: pointer; transition: all 0.3s; margin: 10px; font-family: 'Baloo 2', cursive; backdrop-filter: blur(5px); }
+.quiz-btn:hover { background: #d2691e; transform: scale(1.05); box-shadow: 0 0 15px #d2691e; border-color: #8b4513; }
+.options-col { display: flex; flex-direction: column; gap: 15px; width: 100%; max-width: 400px; }
+
+/* Polaroid */
+.polaroid-container { perspective: 1000px; margin: 20px 0; }
+.polaroid { width: 280px; height: 340px; background: white; padding: 15px; box-shadow: 0 15px 30px rgba(0,0,0,0.8); border-radius: 10px; transform-style: preserve-3d; transition: transform 1s cubic-bezier(0.4, 0.2, 0.2, 1); cursor: pointer; position: relative; }
+.polaroid.flipped { transform: rotateY(180deg) scale(1.1); }
+.front, .back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; top: 0; left: 0; padding: 15px; display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 10px; }
+.front { background: #fff; }
+.polaroid-img { width: 100%; height: 260px; object-fit: cover; border-radius: 5px; border: 1px solid #ddd; }
+.back { background: #ffeb99; transform: rotateY(180deg); font-weight: bold; padding: 30px; border: 2px dashed #8b4513; }
+
+/* Teasing Button */
+.tease-buttons { position: relative; width: 100%; height: 250px; display: flex; justify-content: center; align-items: center; }
+#noBtn { transition: 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); z-index: 50; }
+
+/* Carousel */
+#carousel-wrapper { position: relative; width: 95%; max-width: 600px; height: 420px; display: flex; justify-content: center; align-items: center; }
+.card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); border: 1px solid rgba(250, 204, 21, 0.3); border-radius: 30px; padding: 40px 30px; position: absolute; width: 100%; opacity: 0; transform: scale(0.8) translateY(50px); transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 20px 40px rgba(0,0,0,0.5); pointer-events: none; }
+.card.active-card { opacity: 1; transform: scale(1) translateY(0); z-index: 5; pointer-events: auto; }
+.shayari { font-size: 2rem; line-height: 1.6; font-weight: 600; margin-bottom: 20px; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+
+/* Magic Mirror */
+.mirror-frame { width: 250px; height: 250px; border-radius: 50%; border: 8px solid #facc15; overflow: hidden; box-shadow: 0 0 40px #facc15, inset 0 0 20px #8b4513; background: #222; }
+#camera-feed { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.big-heart { font-size: 7rem; color: #d2691e; cursor: pointer; transition: 0.2s; filter: drop-shadow(0 0 20px #facc15); }
+.big-heart.pressing { animation: pump 0.3s infinite; color: #facc15; transform: scale(0.9); }
+@keyframes pump { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+/* Chocolate Coupon Finale */
+.coupon { position: relative; margin-top: 20px; padding: 40px 20px; border: 4px dashed #3e1f04; border-radius: 20px; background: linear-gradient(135deg, rgba(250, 204, 21, 0.9), rgba(210, 105, 30, 0.9)); box-shadow: 0 0 50px rgba(250, 204, 21, 0.5), inset 0 0 20px rgba(139, 69, 19, 0.5); animation: crazy-glow 2s infinite alternate, floating 3s infinite; z-index: 10; width: 95%; max-width: 500px; }
+.coupon::before { content: '🍫'; position: absolute; top: -20px; left: -10px; font-size: 3rem; animation: crazy-beat 0.5s infinite; filter: drop-shadow(0 0 10px #3e1f04); }
+.coupon::after { content: '🍫'; position: absolute; bottom: -20px; right: -10px; font-size: 3rem; animation: crazy-beat 0.5s infinite 0.2s; filter: drop-shadow(0 0 10px #3e1f04); }
+
+@keyframes crazy-glow { 0% { box-shadow: 0 0 30px rgba(210, 105, 30, 0.5); transform: scale(1); border-color: #8b4513; } 100% { box-shadow: 0 0 80px #facc15, 0 0 50px #d2691e; transform: scale(1.03); border-color: #3e1f04; } }
+@keyframes crazy-beat { 0%, 100% { transform: scale(1) rotate(-15deg); } 50% { transform: scale(1.5) rotate(15deg); } }
+
+/* Mobile Optimization */
+@media (max-width: 600px) {
+    .glow-text { font-size: 2.8rem !important; }
+    .screen h2 { font-size: 1.8rem !important; }
+    p { font-size: 1.2rem !important; }
+    .shayari { font-size: 1.6rem !important; line-height: 1.4; }
+    .polaroid { width: 260px; height: 320px; }
+    .polaroid-img { height: 240px; }
+    .coupon h3 { font-size: 1.8rem !important; }
+    .coupon p { font-size: 1.2rem !important; }
+    #live-clock { font-size: 1.6rem !important; }
+    input { font-size: 1.2rem; width: 95%; }
+}
+
+.animate-float { animation: floating 3s ease-in-out infinite; }
+@keyframes floating { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+
+.animate-pop { animation: popIn 1s cubic-bezier(0.26, 0.53, 0.74, 1.48) forwards; }
+@keyframes popIn { 0% { opacity: 0; transform: scale(0.5); } 100% { opacity: 1; transform: scale(1); } }
